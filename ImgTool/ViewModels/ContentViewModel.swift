@@ -66,7 +66,7 @@ final class ContentViewModel: ObservableObject {
                 let config = buildConfig(for: image)
 
                 do {
-                    let result = try await SipsEngine.shared.processImage(image, config: config)
+                    let result = try await HAVLICEngine.shared.processImage(image, config: config)
                     self.results[image.id] = result
                 } catch {
                     self.results[image.id] = ProcessingResult(
@@ -108,7 +108,7 @@ final class ContentViewModel: ObservableObject {
 
         case .targetSize:
             // Estimate quality from target size ratio
-            let estimatedQuality = SipsEngine.estimateQuality(
+            let estimatedQuality = HAVLICEngine.estimateQuality(
                 from: image.fileSize,
                 targetKB: targetSizeKB
             )
